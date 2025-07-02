@@ -1,8 +1,9 @@
 import {cart} from '../data/cart.js'; // can save with anther name like cart as mycart
+import {products as productsData} from '../data/products.js';
 
 let productsHTML = '';
 
-products.forEach((product) => {
+productsData.forEach((product) => {
   productsHTML += `
   <div class="product-container">
     <div class="product-image-container">
