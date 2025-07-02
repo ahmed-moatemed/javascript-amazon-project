@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js'; // can save with anther name like cart as mycart
+import {cart, addToCart} from '../data/cart.js'; // can save with anther name like cart as mycart
 import {products as productsData} from '../data/products.js';
 
 let productsHTML = '';
@@ -58,50 +58,26 @@ productsData.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-  button.addEventListener('click', () => {
-    const {productId} = button.dataset;
+function updateCartQuantity(productId) {
+  const addedToCart = document.querySelector(`.js-added-to-cart-${productId}`);
 
-    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-
-    const addedToCart = document.querySelector(`.js-added-to-cart-${productId}`);
-
-    let matchingItem;
-    cart.forEach((item) => {
-      if (productId === item.productId) {
-        matchingItem = item;
-      }
-    });
-
-    if (matchingItem) {
-      if (quantitySelector.value >1){
-        matchingItem.quantity += Number(quantitySelector.value);
-      }else{
-        matchingItem.quantity += 1;
-      }
-    } else if (quantitySelector.value > 1) {
-      cart.push({
-        productId: productId,
-        quantity: Number(quantitySelector.value)
-      });
-    } else {
-      cart.push({
-        productId,
-        quantity: 1
-      });
-    }
-
-    addedToCart.classList.add('added');
+  addedToCart.classList.add('added');
     setTimeout(() => {
       addedToCart.classList.remove('added');
     }, 2000);    
 
     let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
     });
 
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+};
 
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click', () => {
+    const {productId} = button.dataset;
+    addToCart(productId);
+    updateCartQuantity(productId);
   });
 });
