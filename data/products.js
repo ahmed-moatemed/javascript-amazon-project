@@ -656,5 +656,35 @@ const products = [
       "apparel",
       "mens"
     ]
+  }, 
+  {
+    id: "id1",
+    image: "images/products/backpack.jpg",
+    name: "Stylish Backpack",
+    rating: {
+      stars: 4,
+      count: 50
+    },
+    priceCents: 499,
+    keywords: [
+      "backpack",
+      "bag",
+      "accessories"
+    ]
+  },
+  {
+    id: "id2",
+    image: "images/products/umbrella.jpg",
+    name: "Compact Travel Umbrella",
+    rating: {
+      stars: 2,
+      count: 10
+    },
+    priceCents: 199,
+    keywords: [
+      "umbrella",
+      "accessories",
+      "rain"
+    ]
   }
 ];

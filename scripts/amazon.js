@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js'; // can save with anther name like cart as mycart
+
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -41,7 +43,7 @@ products.forEach((product) => {
 
     <div class="product-spacer"></div>
 
-    <div class="added-to-cart">
+    <div class="added-to-cart js-added-to-cart-${product.id}">
       <img src="images/icons/checkmark.png">
       Added
     </div>
@@ -57,10 +59,13 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
-    const productId = button.dataset.productId;
+    const {productId} = button.dataset;
 
     const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
+    const addedToCart = document.querySelector(`.js-added-to-cart-${productId}`);
+
+    let matchingItem;
     cart.forEach((item) => {
       if (productId === item.productId) {
         matchingItem = item;
@@ -80,10 +85,15 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       });
     } else {
       cart.push({
-        productId: productId,
+        productId,
         quantity: 1
       });
     }
+
+    addedToCart.classList.add('added');
+    setTimeout(() => {
+      addedToCart.classList.remove('added');
+    }, 2000);    
 
     let cartQuantity = 0;
     cart.forEach((item) => {
