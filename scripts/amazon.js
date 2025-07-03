@@ -1,4 +1,4 @@
-import {cart, addToCart} from '../data/cart.js'; // can save with anther name like cart as mycart
+import {cart, addToCart , calculateCartQuantity} from '../data/cart.js'; // can save with anther name like cart as mycart
 import {products as productsData} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -74,6 +74,8 @@ function updateCartQuantity(productId) {
 
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 };
+
+calculateCartQuantity();
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   button.addEventListener('click', () => {
