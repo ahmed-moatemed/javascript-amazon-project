@@ -26,6 +26,22 @@ export function calculateCartQuantity() {
   document.querySelector('.js-cart-quantity').innerHTML = quantity;
 }
 
+export function updateQuantity(productId, newQuantity) {
+
+  // cart.forEach((cartItem) =>
+  // cartItem.productId === productId ? cartItem.quantity = newQuantity : cartItem.quantity
+  // );
+
+  cart.forEach((cartItem) => {
+    if(cartItem.productId === productId) {
+      cartItem.quantity = newQuantity;
+      document.querySelector(`.js-quantity-label-${productId}`).innerHTML = newQuantity;
+    }
+  });
+  saveToStorage();
+  calculateCartQuantity();
+}
+
 export function addToCart (productId) {
   const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
   let matchingItem;
