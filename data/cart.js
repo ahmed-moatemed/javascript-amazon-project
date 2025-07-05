@@ -94,11 +94,11 @@ export function updateDeliveryOption (productId, deliveryOptionsId) {
 
   cart.forEach((cartItem) => {
     if (productId === cartItem.productId) {
-      matchingItem = cartItem;
+      matchingItem = cartItem.deliveryOptionsId;
     }
   });
 
-  matchingItem.deliveryOptionsId = deliveryOptionsId;
+  matchingItem = deliveryOptionsId;
 
   saveToStorage();
 };
