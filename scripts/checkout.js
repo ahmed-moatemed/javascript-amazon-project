@@ -1,4 +1,4 @@
-import { cart, calculateCartQuantity, updateQuantity } from "../data/cart.js";
+import { cart, calculateCartQuantity, updateQuantity , updateDeliveryOption } from "../data/cart.js";
 import { products } from "../data/products.js";
 import formatCurrency from "./utils/money.js";
 import { removeFromCart } from "../data/cart.js";
@@ -23,7 +23,7 @@ cart.forEach((cartItem) => {
 
   const deliveryOptionsId = cartItem.deliveryOptionsId;
 
-  let deliveryOption;
+  let deliveryOption = '';
 
   deliveryOptions.forEach((option) => {
     if (option.id === deliveryOptionsId) {
@@ -32,7 +32,7 @@ cart.forEach((cartItem) => {
   });
 
   const today = dayjs();
-  const deliveryDate = dayjs().add(
+  const deliveryDate = today.add(
     deliveryOption.deliveryDays,
     'days'
   );
@@ -89,7 +89,7 @@ function deliveryOptionsHTML (matchingProduct, cartItem) {
 
   deliveryOptions.forEach((deliveryOption) => {
     const today = dayjs();
-    const deliveryDate = dayjs().add(
+    const deliveryDate = today.add(
       deliveryOption.deliveryDays,
       'days'
     );
@@ -105,7 +105,9 @@ function deliveryOptionsHTML (matchingProduct, cartItem) {
     const isChecked = deliveryOption.id === cartItem.deliveryOptionsId;
 
     html += `
-    <div class="delivery-option">
+    <div class="delivery-option js-delivery-option"
+    data-product-id="${matchingProduct.id}"
+    data-delivery-option-id="${deliveryOption.i}">
       <input type="radio"
         ${isChecked ? 'checked' : ''}
         class="delivery-option-input"
@@ -157,5 +159,12 @@ document.querySelectorAll('.js-save-link').forEach((link) => {
     const newQuantity = Number(quantityInput.value);
     
     updateQuantity(productId, newQuantity);
+  });
+});
+
+document.querySelectorAll('.js-delivery-option').forEach((element) => {
+  element.addEventListener('click', () => {
+    const {productId, deliveryOptionsId} = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionsId);
   });
 });
