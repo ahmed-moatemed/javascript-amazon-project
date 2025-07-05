@@ -98,7 +98,7 @@ export function updateDeliveryOption (productId, deliveryOptionsId) {
     }
   });
 
-  matchingItem = deliveryOptionsId;
+  deliveryOptionsId = matchingItem;
 
   saveToStorage();
 };
