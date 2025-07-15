@@ -56,6 +56,32 @@ class Clothing extends Product{
   }
 
 }
+/*
+const date = new Date();
+console.log(date);
+console.log(date.toLocaleTimeString());
+
+console.log(this);
+
+const object2 = {
+  a: 2,
+  b: this.a
+};
+*/
+/*
+function logThis() {
+  console.log(this);
+}
+logThis();
+logThis.call('hello');//.call() any parameter passed will be assigned to this call and run the function if it has parameter
+
+const object3 = {
+  method: () => {
+    console.log(this);
+  }
+};
+object3.method();//this mean the global object, not the object3
+*/
 
 export const products = [
   {
