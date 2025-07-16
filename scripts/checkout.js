@@ -6,14 +6,23 @@ import { loadCart } from "../data/cart.js";
 //import '../data/backend-practice.js';
 
 async function loadPage() {
-  await loadProductsFetch();
+  try {
+    // throw 'error1';
 
- const value =  await new Promise((resolve) => {
-    loadCart(() => {
-      resolve('value3');
+    await loadProductsFetch();
+
+    const value =  await new Promise((resolve, reject) => {
+      // throw 'error2'; that meana the code come after this line will not be executed
+      loadCart(() => {
+        // reject('error3'); like throw 
+        resolve('value3');
+      });
     });
-  });
 
+  } catch (error){
+    console.log('Error loading products. Please try again later.');
+  }
+  
   renderOrderSummary();
   renderPaymentSummary();
 }
