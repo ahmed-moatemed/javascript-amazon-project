@@ -1,10 +1,10 @@
 import {cart, addToCart , calculateCartQuantity} from '../data/cart.js'; // can save with anther name like cart as mycart
-import {products as productsData , 
-  //loadProducts
+import {productss as productsData , 
+  loadProducts
 } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
-// loadProducts(renderProductsGrid);
+loadProducts(renderProductsGrid);
 
 function renderProductsGrid() {
 
@@ -94,5 +94,3 @@ function renderProductsGrid() {
     });
   });
 }
-
-renderProductsGrid();

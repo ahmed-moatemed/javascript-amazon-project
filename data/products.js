@@ -83,14 +83,14 @@ const object3 = {
 object3.method();//this mean the global object, not the object3
 */
 
-/*
-export let products = [];
+
+export let productss = [];
 
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
 
   xhr.addEventListener('load', () => {
-    products = JSON.parse(xhr.response).map((productDetails) => {
+    productss = JSON.parse(xhr.response).map((productDetails) => {
       if (productDetails.type === 'clothing') {
         return new Clothing(productDetails);
       }
@@ -104,7 +104,7 @@ export function loadProducts(fun) {
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
 };
-*/
+
 
 export const products = [
   {
