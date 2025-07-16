@@ -86,6 +86,29 @@ object3.method();//this mean the global object, not the object3
 
 export let productss = [];
 
+export function loadProductsFetch() {
+  const promise = fetch(
+    'https://fakestoreapi.com/products'
+    ).then((response) => {
+      return response.json();
+    }).then((productsData) => {
+      productss = productsData.map((productDetails) => {
+        if (productDetails.type === 'clothing') {
+          return new Clothing(productDetails);
+        }
+        return new Product(productDetails);
+      });
+      console.log('load products');
+    });
+
+  return promise;
+}
+/*
+loadProductsFetch().then(() => {
+  console.log('Products loaded successfully');
+});
+*/
+
 export function loadProducts(fun) {
   const xhr = new XMLHttpRequest();
 
